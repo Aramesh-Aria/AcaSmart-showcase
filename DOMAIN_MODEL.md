@@ -1,6 +1,6 @@
 # AcaSmart — Domain Model (Canonical Vocabulary)
 
-> Source: `CONTEXT.md` — this is the authoritative glossary. All code, docs, and conversations should use these terms.
+> This document is the public, high-level glossary for AcaSmart's domain. It preserves the concepts and boundaries that shape the application while intentionally leaving detailed business rules and edge-case handling in the private development repository.
 
 ---
 
@@ -31,12 +31,12 @@ _Avoid:_ Term, Enrollment
 ## Financial Domain
 
 ### Financial Account
-The tuition, extra payments, debt, and settlement state for a Student's Term.
+The tuition, extra payments, balances and settlement state for a Student's Term.
 
 _Avoid:_ Parent account, Payer account
 
 ### Tuition Payment
-A Payment applied to a Term's tuition debt. Tuition can be collected any time after the Term is created, including before the first Session is held, but a Tuition Payment cannot exceed the remaining tuition debt for that Term.
+A Payment applied to a Term's tuition balance. Tuition can be collected after the Term is created, including before the first Session is held. Payments are validated against the Term's financial state; the precise settlement rules are internal.
 
 _Avoid:_ Extra payment
 
@@ -50,34 +50,34 @@ _Avoid:_ Tuition payment
 ## Temporal Domain
 
 ### Term
-A **paid enrollment cycle** for one Student in one Class. A Term is created when the academy confirms the Student's Enrollment Schedule for that Class, **snapshots the agreed tuition and session limit**, completes when total Attendance records (Present + Absence) reach that limit, and owns that cycle's tuition, extra payments, attendance records, and renewal reminders.
+A **paid enrollment cycle** for one Student in one Class. A Term is created when the academy confirms the Student's Enrollment Schedule for that Class, **snapshots the agreed tuition and session entitlement**, and owns that cycle's tuition, extra payments, attendance records, history and renewal reminders.
 
 **Completion is a derived status, not a frozen lock:** a completed Term stays visible and editable, and editing its Attendance recomputes whether it is complete.
 
 _Avoid:_ Course, Semester, Registration
 
 ### Renewal Reminder
-An SMS reminder sent when **exactly one session remains** in a Term, after recording the Attendance that leaves one remaining. A Renewal Reminder counts as sent **only when the SMS provider returns an explicit successful or accepted response**; disabled sending, errors, provider rejection, and unknown responses remain eligible for resend.
+An SMS reminder associated with a Term nearing completion. Whether a reminder is considered sent is based on the outcome confirmed by the SMS provider; the detailed eligibility and retry rules are internal.
 
 _Avoid:_ End-of-term message, Generic SMS
 
 ### Manual SMS
-A user-initiated message sent to selected Students outside the automatic Renewal Reminder workflow. Manual SMS attempts are recorded in the Send Log, but they never mark a Term's Renewal Reminder as sent.
+A user-initiated message sent to selected Students outside the automatic Renewal Reminder workflow. Manual SMS attempts are recorded in the Send Log but do not change a Term's Renewal Reminder state.
 
 _Avoid:_ Renewal reminder
 
 ### Send Log
-An **append-only** history of every attempted outgoing SMS — Renewal Reminders and Manual SMS alike — one entry per attempt, carrying the recipient, message kind, outcome, and send time. Entries are never overwritten; it answers "what was sent to whom, when, and what happened." The rendered message body is never stored (the provider renders it from template parameters). Distinct from the Renewal Reminder ledger, which keeps only the **latest outcome** per Student Term for resend logic.
+An **append-only** history of attempted outgoing SMS — Renewal Reminders and Manual SMS alike — one entry per attempt, carrying the recipient, message kind, outcome and send time. Entries are never overwritten. It answers "what was sent to whom, when, and what happened." The rendered message body is not stored. Distinct from the notification ledger, which keeps the latest state needed for reminder workflow decisions.
 
 _Avoid:_ SMS ledger, inbox, pending list
 
 ### Send Outcome
-The final result of one logged send attempt: **Sent**, **Failed**, or **Unknown**. There is no stored Pending state — an attempt is logged only once its outcome is known — and disabled sending logs nothing.
+The result of one logged send attempt: **Sent**, **Failed**, or **Unknown**. There is no stored Pending state — an attempt is logged once its outcome is known.
 
 _Avoid:_ Pending
 
 ### SMS Delivery Report
-A read-only report over the Send Log showing recipient, outcome, and send time, with status, date-range, student, and message-kind filters.
+A read-only report over the Send Log showing recipient, outcome and send time, with status, date-range, student and message-kind filters.
 
 _Avoid:_ Call report
 
@@ -106,7 +106,7 @@ A local academy time for scheduling lessons, stored and displayed as `HH:mm`.
 _Avoid:_ Timezone-aware lesson time
 
 ### Lesson Duration
-The length of every lesson in a Term, fixed when the Term is created (typically 30 or 60 minutes). Duration affects scheduling conflict detection and tuition, but **not the session count**: a 60-minute lesson is one Session that counts once toward the Term's session limit.
+The length of a lesson in a Term, fixed when the Term is created. Duration is a scheduling attribute and can affect conflict detection; it is distinct from the number of Sessions a Term entitles.
 
 _Avoid:_ Slot, Session weight
 
@@ -125,12 +125,12 @@ A lesson between one Teacher and one Student. AcaSmart's core scheduling and att
 _Avoid:_ Group class
 
 ### Group Class
-A class format where multiple Students attend the same Session together. **Out of scope** for AcaSmart's current scheduling, attendance, tuition, and reminder model.
+A class format where multiple Students attend the same Session together. **Out of scope** for AcaSmart's current scheduling, attendance, tuition and reminder model.
 
 _Avoid:_ One-to-one lesson
 
 ### Enrollment Schedule
-The recurring day and time commitment for one Student in one Class during a Term. The Enrollment Schedule is the **source of truth for normal future occurrences**, and neither a Student nor a Teacher can have overlapping Enrollment Schedules, where overlap is judged by Lesson Duration (a 60-minute lesson conflicts with anything in its full interval), not by an exact start-time match. Room is a descriptive label only and is not a conflict dimension.
+The recurring day and time commitment for one Student in one Class during a Term. The Enrollment Schedule is the **source of truth for normal future occurrences**, and the academy enforces that neither a Student nor a Teacher has overlapping Enrollment Schedules. Exact conflict rules are internal.
 
 _Avoid:_ Session, Class
 
@@ -154,13 +154,13 @@ A scheduled Session that does not happen and therefore does not consume a sessio
 
 _Avoid:_ Absence, Deleted session
 
-### Session Consumption
-The number of sessions a Term has used, counted as its **Present + Absence** Attendance records; a Canceled Session never counts. A Term is complete when consumption reaches its session limit, where the limit is resolved as: Term snapshot → Pricing Profile → default `term_session_count` setting. Because completion is derived, deleting an Attendance record lowers consumption and can re-open a completed Term.
+### Term Progress
+The number of sessions a Term has used, derived from its Attendance records; Canceled Sessions do not count. Because completion is derived from recorded Attendance, later corrections can change whether a Term is complete.
 
 _Avoid:_ Held sessions, Attended count (present-only)
 
 ### Rescheduled Session
-A scheduled Session moved to a different date or time while staying in the same Term. Rescheduling is **not a distinct record**: it is modeled as a Canceled Session (reason "rescheduled") on the original date plus normal Attendance on the new date, so the Term still consumes exactly one session.
+A scheduled Session moved to a different date or time while staying in the same Term. Rescheduling is not a separate record type; it is modeled through the attendance lifecycle so a moved lesson still consumes the correct number of sessions.
 
 _Avoid:_ Absence, Separate reschedule entity
 
@@ -169,7 +169,7 @@ _Avoid:_ Absence, Separate reschedule entity
 ## Data Integrity
 
 ### Deletion
-Removal of a Term or Session that has no recorded history. Deletion is **blocked once a Term has any Tuition Payment, Extra Payment, or Attendance**. A Term that already has history is corrected by editing it directly — a deliberate, warned action — never by deletion.
+Removal of a Term or Session that has no recorded history. Deletion is blocked once a Term has financial or attendance history. A Term that already has history is corrected through deliberate edits, not deletion.
 
 _Avoid:_ Cancellation, Rescheduling, Adjustment
 
@@ -177,37 +177,37 @@ _Avoid:_ Cancellation, Rescheduling, Adjustment
 
 ## Licensing Domain
 
-### License Key
-A cryptographically signed string (format `AMG-XXXX-XXXX-XXXX`) encoding customer ID, expiry date, and tier. Verified offline using embedded Ed25519 public key. Yearly expiration.
+### License
+A right to use the application under a commercial agreement. Licenses are issued by the vendor and validated locally by the application.
 
-### Device Fingerprint
-A stable, hashed identifier derived from hardware attributes (motherboard serial, disk serial, machine-id, MAC address). Used to bind a license to a specific device. Survives OS reinstall but changes on hardware replacement.
+### Device Binding
+The association between a license and the device on which it is activated. Device-bound activation allows offline use while limiting a license to its intended installation.
 
-### Trial Period
-A 7-day grace period for new devices without a license. Tied to device fingerprint. Stored locally with start date. Cannot be reset by reinstalling the app (fingerprint persists).
+### Evaluation Period
+A time-limited period during which the application can be evaluated without a license. Evaluation state is stored locally alongside device/licensing state.
 
 ### License Activation
-The process of validating a license key against its signature, expiry, and device fingerprint. On success, the license record is stored in the local SQLite database and the app unlocks.
+The process of validating a license's authenticity, validity and device binding, then storing the local license state that unlocks the application.
 
 ### License Dialog
-A modal window shown on first launch (or when license expires/invalid) before the Login Window. Allows key entry or trial start.
+A modal window shown before the login window when the application needs a license decision, such as first launch, expiry or invalid license state.
 
 ---
 
-## Application Shell (UI vocabulary)
+## Application Shell (UI Vocabulary)
 
 ### Shell Window
-The single main window (ADR-0010): a sidebar listing Modules plus a stacked Page area. Navigation of any kind — sidebar, in-page links, Command Palette, Notification Center cards — routes only through its `navigate_to()` hub.
+The single main window (ADR-0010): a sidebar listing Modules plus a stacked page area. Navigation of any kind — sidebar, in-page links, command palette, notification center cards — routes through the shell's single navigation hub.
 
 _Avoid:_ Dashboard window, secondary windows, back button
 
 ### Module
-A main app capability — Attendance, Payments, Manual SMS, Term Enrollment, Pricing Profiles, Students, Teachers, Classes, Reports, Settings — shown as a sidebar entry and one Page.
+A main application capability — Attendance, Payments, Manual SMS, Term Enrollment, Pricing Profiles, Students, Teachers, Classes, Reports, Settings — shown as a sidebar entry and one Page.
 
 _Avoid:_ Window, screen tab
 
 ### Page
-The widget hosting one Module inside the Shell. Built once, never torn down; refreshed from local repos each time the Shell activates it.
+The widget hosting one Module inside the Shell. Built once, never torn down; refreshed from local repositories each time the Shell activates it.
 
 _Avoid:_ Screen, dialog
 
@@ -217,7 +217,7 @@ A modal search dialog (Ctrl+K or the toolbar search box) with navigation Command
 _Avoid:_ Menu item, launcher button
 
 ### Notification Center
-A read-only card dialog fed by local notification-eligibility data (Reminder-sendable Terms; failed/unknown Renewal Reminder sends). Clicking a card routes to the responsible Module; the toolbar badge always reflects local data, never the SMS provider.
+A read-only card dialog fed by local notification-eligibility data. Clicking a card routes to the responsible Module; the toolbar badge reflects local data rather than querying the SMS provider.
 
 _Avoid:_ SMS list, inbox
 
@@ -240,17 +240,17 @@ Student ──────┬──────► Financial Account ◄──�
 
 ---
 
-## Key Invariants (Enforced in Code)
+## Key Domain Invariants
 
-1. **One active Term per Student per Class** — enforced by partial unique index: `UNIQUE(student_id, class_id) WHERE end_date IS NULL`
-2. **No overlapping Enrollment Schedules** — student or teacher cannot have interval-overlapping weekly slots
-3. **Term pricing snapshotted** — `tuition_fee`, `sessions_limit`, `currency_unit` copied to `student_terms` at creation
-4. **Completion derived** — `end_date` set/cleared automatically by `terms_repo.refresh_completion()`
-5. **Renewal Reminder counts as sent only on explicit provider success** — the latest-outcome ledger records `failed` / `unknown` attempts so they stay resendable; disabled sending records nothing
-6. **Send Log is append-only** — one row per attempt, never updated
-7. **Deletion blocked on history** — terms with payments/attendance cannot be deleted
-8. **Tuition Payment capped** — a tuition payment cannot exceed the Term's remaining tuition debt
-9. **License one-per-device** — partial unique index on `licenses(device_fingerprint) WHERE is_active=1`
+1. **One active Term per Student per Class** — enforced at the storage boundary.
+2. **No overlapping Enrollment Schedules** — a Student or Teacher cannot have conflicting recurring commitments.
+3. **Term pricing and entitlement are snapshotted** — changes to the academy's price list affect future Terms, not already-agreed ones.
+4. **Completion is derived** — Term completion follows recorded Attendance and can change when Attendance is corrected.
+5. **Renewal Reminder state follows confirmed outcomes** — a reminder is not marked as sent until the provider confirms success; failed or unknown attempts remain actionable.
+6. **Send Log is append-only** — one entry per attempt, never overwritten.
+7. **History-bearing records are protected** — Terms with financial or attendance history cannot be deleted.
+8. **Payments are validated against the Term** — tuition payments respect the Term's financial state.
+9. **Licensing is device-bound** — an active license is associated with one device at a time.
 
 ---
 

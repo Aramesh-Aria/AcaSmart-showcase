@@ -1,148 +1,87 @@
-# AcaSmart — Commercial Licensing & Sales
+# AcaSmart — Product Overview
 
-> For music academy owners, distributors, and partners. This showcase repository demonstrates the product; commercial use requires a separate license agreement.
+> AcaSmart is a commercial desktop application for music academy management. This showcase repository demonstrates the product and its engineering approach; commercial use of the software requires a separate license agreement.
 
 ---
 
-## Product Overview
+## What AcaSmart Does
 
-**AcaSmart** is a Persian RTL desktop application for one-to-one music academies. It manages:
-- Student & teacher records (instruments, contact, bank details)
+**AcaSmart** is a Persian RTL desktop application designed for one-to-one music academies. It brings day-to-day academy administration into a single local application:
+
+- Student and teacher records, including instruments, contact details and financial information
 - Weekly enrollment scheduling with conflict detection
-- Per-session attendance (Present / Absent / Canceled)
-- Tuition & extra payments, debt tracking
-- Dashboard with live KPIs (active students, outstanding debt, revenue, absence rate)
-- Financial, attendance and summary reports (Excel export)
-- Automatic renewal-reminder SMS (IPPanel) when 1 session remains — sent in the background, with a Notification Center for failed or due reminders
-- SMS Delivery Report: full history of every message attempt
-- Contact directory & manual bulk SMS with per-recipient results and retry
-- One-click verified backup & guarded restore
-- Light and dark themes, full Persian RTL interface
+- Per-session attendance tracking (Present / Absent / Canceled)
+- Tuition and extra payment tracking with debt visibility
+- Dashboard KPIs such as active students, outstanding debt, revenue and absence rate
+- Financial, attendance and summary reports with Excel export
+- Automatic renewal-reminder SMS, sent in the background, with a notification center for reminders that need attention
+- SMS delivery reporting with a complete history of message attempts
+- Contact directory and manual bulk SMS with per-recipient results
+- Verified backup and guarded restore
+- Light and dark themes with a full Persian RTL interface
 
-**In production** at a music academy in Iran since 2023. 12+ releases.
-
----
-
-## Licensing Model
-
-### Per-Academy Perpetual License (Recommended)
-| Tier | Price (IRR) | Includes |
-|------|-------------|----------|
-| **Standard** | 150M / year | Unlimited students/teachers, all features, 1 device |
-| **Multi-Device** | +50M / device | Additional device activations |
-| **Support** | 30M / year | Email support, priority bug fixes, migration assistance |
-
-### License Terms
-- **License key format:** `AMG-XXXX-XXXX-XXXX` (Ed25519 signed, yearly expiry)
-- **Device binding:** License tied to hardware fingerprint (survives OS reinstall)
-- **Trial:** 7-day free trial on new devices (no key needed)
-- **Renewal:** Generate new key with `tools/generate_license.py` — no app update needed
-- **Source code:** Not included. Source escrow available for Enterprise tier.
-
-### What You Get
-- Installable builds: Windows 7–11 installer, macOS app (Apple Silicon & Intel), Linux bundle
-- License key(s) for your device(s)
-- 1 year of updates (new releases)
-- Email support (Persian/English)
+AcaSmart has been in production at a music academy in Iran since 2023 and is developed through regular releases.
 
 ---
 
-## Pricing Rationale (for Iranian Market)
+## Who It Is For
 
-| Factor | Consideration |
-|--------|---------------|
-| **Target** | Small–medium academies (50–500 students) |
-| **Current alternative** | Paper + spreadsheets + manual SMS |
-| **Value** | Saves ~20 hrs/month admin time; prevents revenue leakage from missed renewals |
-| **Price anchor** | ~$300–500/year comparable to SaaS (but on-premise, data stays local) |
-| **Currency** | IRR pricing, adjusted annually for inflation |
+AcaSmart is intended for music academies and similar teaching organizations, particularly academies that:
 
----
-
-## Purchase Process
-
-1. **Demo:** Schedule a 30-min video call — I'll walk through the app on your screen
-2. **Trial:** Install on your academy device — 7-day free trial (full features)
-3. **Quote:** I'll send a proforma invoice (IRR, includes VAT if applicable)
-4. **Payment:** Bank transfer (Iran: SHETAB / Card-to-card; International: Wise/crypto)
-5. **Delivery:** License key emailed + download link for your architecture
-6. **Activation:** Enter key on first launch — app unlocks immediately
-7. **Support:** 30-day onboarding support included
+- teach primarily one-to-one lessons,
+- need a local, offline-first desktop solution rather than a cloud service,
+- operate in a Persian-language environment with the Shamsi/Jalali calendar, and
+- want to reduce manual administrative work around scheduling, attendance, payments and renewal follow-up.
 
 ---
 
-## Data Ownership & Portability
+## Product Approach
 
-- **Your data, always:** SQLite DB lives on YOUR machine (`~/Library/Application Support/AcaSmart/acasmart.db`, `%LOCALAPPDATA%\AcaSmart\acasmart.db`, or `~/.local/share/AcaSmart/` on Linux)
-- **No cloud dependency:** App works 100% offline (except SMS sending)
-- **Export anytime:** Excel reports for students, payments, attendance, teachers
-- **Backup:** Built-in verified backup to a single self-contained file — no proprietary format
-- **No vendor lock-in:** Schema documented in [ARCHITECTURE.md](ARCHITECTURE.md)
-
----
-
-## Support & SLA
-
-| Tier | Response Time | Channel |
-|------|---------------|---------|
-| Standard | 48 hours | Email |
-| Priority (add-on) | 4 hours business hours | Email + Telegram |
-| Emergency | 2 hours | Phone/Telegram (critical bugs only) |
-
-**Bug fixes:** Critical bugs patched within 1 week, delivered as point release.
-
-**Migrations:** Schema migrations tested on your data copy before you update.
+- **Local-first and offline-capable:** Academy data is stored on the academy's computer. The application does not depend on a cloud service; only SMS delivery uses an external provider.
+- **Persian-first:** Right-to-left layout, Shamsi/Jalali business dates throughout, a Jalali-native date picker and Persian collation for sorting.
+- **Built for one-to-one teaching:** The scheduling, attendance, tuition and reminder model is designed around the teacher-student lesson relationship.
+- **Data stays with the academy:** Data is kept in a standard local SQLite database, with built-in verified backup and restore, and reports can be exported to Excel.
+- **Reliable operation on academy hardware:** Cross-platform desktop builds are produced for Windows, macOS and Linux from a single release pipeline.
 
 ---
 
-## Roadmap Commitments (Next 12 Months)
+## Evaluation and Licensing
 
-| Feature | Target |
-|---------|--------|
-| Multi-device license management UI | Q1 |
-| Optional encrypted cloud backup (Iran-hosted) | Q2 |
-| Teacher portal (mobile web view) | Q3 |
-| Group class support (MVP) | Q4 |
-| Financial dashboard (charts, trends) | Q4 |
+AcaSmart is commercial software. Academies can evaluate the application before purchasing through a time-limited evaluation period; continued production use requires a commercial license agreement.
+
+Commercial licensing terms are provided directly to prospective customers and depend on the academy's deployment needs. The showcase repository itself is licensed under **FSL-1.0-Apache-2.0** (2-year delay), as described in [LICENSE](LICENSE). That license permits evaluation and non-production use of the showcase material; it does not grant commercial use of the AcaSmart product. Commercial use of the product requires a separate commercial license agreement.
+
+For licensing questions, product demonstrations or commercial inquiries, please get in touch.
 
 ---
 
-## FAQ
+## Frequently Asked Questions
 
-### Can I try before buying?
-**Yes.** Download the latest release → 7-day full-feature trial. No credit card, no registration.
-
-### What if I change computers?
-Enter your license key on the new device. If you hit the device limit, contact me for a reset (verified ownership required).
-
-### What if the SMS provider (IPPanel) changes API?
-I'll release a patched version. SMS is isolated in `services/sms_notifier.py` — single integration point.
-
-### Can I get the source code?
-**Source escrow** available for Enterprise tier (annual fee). Standard license = binary only.
+### Can I try AcaSmart before purchasing?
+Yes. A time-limited, full-feature evaluation period is available so an academy can assess the application on its own hardware.
 
 ### Is there a web version?
-No. AcaSmart is deliberately **offline-first desktop** — Iranian academies often have unreliable internet, and student data stays on-premise.
+No. AcaSmart is deliberately an offline-first desktop application, which suits academies with unreliable internet and keeps student data on the academy's own computer.
 
-### Do you offer customization?
-Custom fields, report templates, or workflow tweaks: available as paid development (separate quote).
+### Where is my data stored?
+In a local SQLite database on the academy's computer. The application includes verified backup and guarded restore, and reports can be exported to Excel for external use.
+
+### Does AcaSmart work without internet?
+Yes, except for SMS delivery, which uses an external SMS provider. Scheduling, attendance, payments, reporting, backup and other core operations work locally.
 
 ---
 
-## Contact for Commercial Inquiries
+## Contact
 
 **Ahmad (Aria) Aramesh Moghaddam**  
 📧 aramesh_aria@yahoo.com  
 💬 Telegram: @ArameshAria  
-🌐 github.com/Aramesh-Aria  
-
-**Response time:** Within 24 hours (Iran business days)
+🌐 github.com/Aramesh-Aria
 
 ---
 
 ## Legal
 
-This showcase repository is licensed under **FSL-1.0-Apache-2.0** (2-year delay).  
-Commercial use of the **software product** requires a separate **commercial license agreement** — contact above.
+This showcase repository is licensed under **FSL-1.0-Apache-2.0** with a future **Apache-2.0** grant after the period described in [LICENSE](LICENSE). The license applies to the showcase material; commercial use of the AcaSmart product requires a separate commercial license agreement.
 
-The showcase source code is for **evaluation only**. It does not grant rights to use, modify, or distribute the software commercially.
+The showcase source code and documentation are provided for evaluation only and do not grant rights to use, modify or distribute the AcaSmart product commercially without a separate agreement.
