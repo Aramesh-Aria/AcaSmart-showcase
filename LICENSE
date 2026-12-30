@@ -1,78 +1,133 @@
-Functional Source License 1.0 with Apache-2.0 Future Grant (FSL-1.0-Apache-2.0)
+AcaSmart Showcase — Proprietary License
+Copyright (c) 2026 Aria Aramesh. All rights reserved.
 
-Copyright (c) 2025 Ahmad (Aria) Aramesh Moghaddam
+This repository and its contents, including documentation, architecture
+descriptions, domain models, technical decision records, screenshots, and
+any other protected materials (collectively, the "Materials"), are the
+proprietary property of Aria Aramesh.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to use
-the Software for non-production purposes, including evaluation, testing,
-development, and educational use.
+1. OWNERSHIP
+   All right, title, and interest in and to the Materials, including all
+   copyright and other intellectual property rights, remain with Aria
+   Aramesh. No ownership or intellectual property rights are transferred
+   to any person by reason of accessing, viewing, or evaluating the
+   Materials.
 
-USE IN PRODUCTION OR COMMERCIAL ENVIRONMENTS IS NOT PERMITTED under this
-license. For production or commercial use, you must obtain a commercial
-license from the copyright holder.
+2. NO LICENSE GRANTED BY PUBLIC ACCESS
+   Public accessibility of this repository does not grant any license or
+   right to use, copy, modify, distribute, publish, sublicense, sell, or
+   commercially exploit the Materials or any part of them.
 
-This license grant is subject to the following conditions:
+3. LIMITED INSPECTION PERMISSION
+   You may view and inspect the Materials solely for evaluation,
+   recruitment, or educational purposes. This limited permission does not
+   transfer ownership and does not authorize any use, reproduction, or
+   distribution beyond personal inspection.
 
-1. You may not use the Software in any production environment or for any
-   commercial purpose without a separate commercial license.
+4. RESTRICTIONS
+   Without prior written permission from Aria Aramesh, you may not:
+   - copy, reproduce, or publicly display the Materials, in whole or in part;
+   - modify, adapt, translate, or create derivative works from the Materials;
+   - distribute, publish, sublicense, sell, lease, or otherwise transfer the
+     Materials or any rights in them;
+   - use the Materials for any commercial purpose or in any product or
+     service;
+   - remove or alter any copyright, attribution, or proprietary notice; or
+   - claim ownership or authorship of the Materials or present them as your
+     own work.
 
-2. You may not remove or alter any copyright, trademark, or attribution
-   notices in the Software.
+5. PRODUCT LICENSES AND CUSTOMER TERMS
+   AcaSmart is commercial software. Any license to use the AcaSmart
+   application, including customer licenses, will be provided separately
+   through an explicit end-user license agreement (EULA) or commercial
+   agreement. No source code is provided to customers unless expressly
+   agreed in writing.
 
-3. You may not distribute modified versions of the Software for production
-   or commercial use.
+6. THIRD-PARTY COMPONENTS
+   This license does not claim ownership of third-party libraries,
+   frameworks, or other components. Such components remain subject to
+   their own licenses and copyright notices.
 
-4. The Software is provided "as is", without warranty of any kind, express
-   or implied, including but not limited to the warranties of
-   merchantability, fitness for a particular purpose and noninfringement.
-   In no event shall the authors or copyright holders be liable for any
-   claim, damages or other liability, whether in an action of contract,
-   tort or otherwise, arising from, out of or in connection with the
-   Software or the use or other dealings in the Software.
+7. MANDATORY RIGHTS
+   Nothing in this notice excludes or restricts any rights or exceptions
+   that are mandatory under applicable law.
 
----
+8. PRIOR DISTRIBUTIONS
+   Materials previously distributed under different license terms remain
+   subject to the terms under which they were distributed. This notice does
+   not retroactively revoke rights already granted for those prior
+   distributions.
 
-## Future License Grant (Apache-2.0)
+9. NO WARRANTY
+   The Materials are provided "as is" for informational and evaluation
+   purposes, without warranties of any kind to the extent permitted by
+   applicable law.
 
-Effective on **2027-10-13** (two years from publication date), or upon
-earlier written notice from the copyright holder, the Software shall be
-relicensed under the Apache License, Version 2.0 (the "Apache-2.0 License"),
-available at https://www.apache.org/licenses/LICENSE-2.0.
-
-Upon that date, all rights granted under the Apache-2.0 License shall apply
-retroactively to all versions of the Software distributed under this FSL
-license.
-
----
-
-## Commercial Licensing
-
-For commercial licenses, source code access, support agreements, or
-customization services, contact:
-
-Ahmad (Aria) Aramesh Moghaddam  
-aramesh_aria@yahoo.com  
+For licensing inquiries, contact:
+Aria Aramesh
+aramesh_aria@yahoo.com
 github.com/Aramesh-Aria
 
 ---
 
-## Persian Translation (for reference only; English version governs)
+## Persian Translation (for reference only; the English version governs)
 
-این نرم‌افزار تحت مجوز Functional Source License 1.0 با اعطای آینده Apache-2.0
-منتشر شده است.
+مجوز اختصاصی AcaSmart Showcase
+حق نشر (c) ۲۰۲۶ آریا آرامش. تمامی حقوق محفوظ است.
 
-استفاده از این نرم‌افزار در محیط‌های تولیدی یا اهداف تجاری تحت این مجوز
-مجاز نیست. برای استفاده تجاری، باید مجوز تجاری جداگانه از صاحب کپی‌رایت
-بدست آورید.
+این مخزن و محتویات آن، از جمله مستندات، توضیحات معماری، مدل دامنه،
+مستندات تصمیم‌های فنی، تصاویر و سایر مطالب حفاظت‌شده (که در ادامه «مطالب»
+نامیده می‌شوند)، دارایی اختصاصی آریا آرامش است.
 
-این مجوز به شرط‌های زیر مشروط است:
-1. استفاده در محیط تولیدی یا اهداف تجاری بدون مجوز جداگانه ممنوع است.
-2. حذف یا تغییر اعلانات کپی‌رایت، علامت تجاری یا اتریبیوت مجاز نیست.
-3. توزیع نسخه‌های تغییر یافته برای اهداف تجاری یا تولیدی ممنوع است.
-4. این نرم‌افزار «همان‌گونه که هست» ارائه شده و بدون هیچ‌گونه ضمانتی است.
+۱. مالکیت
+   تمامی حقوق، عناوین و منافع مربوط به مطالب، از جمله حق نشر و سایر حقوق
+   مالکیت فکری، متعلق به آریا آرامش باقی می‌ماند. صرف دسترسی، مشاهده یا
+   ارزیابی مطالب، هیچ مالکیت یا حق مالکیت فکری را منتقل نمی‌کند.
 
-در تاریخ **۱۳ آبان ۱۴۰۶** (۲ سال از تاریخ انتشار)، یا با اعلام کتبی قبلی
-صاحب کپی‌رایت، این نرم‌افزار تحت مجوز Apache License 2.0 قرار می‌گیرد.
+۲. عدم اعطای مجوز با دسترسی عمومی
+   در دسترس بودن عمومی این مخزن، هیچ مجوز یا حقی برای استفاده، کپی،
+   تغییر، توزیع، انتشار، واگذاری مجوز، فروش یا بهره‌برداری تجاری از مطالب
+   یا بخشی از آن اعطا نمی‌کند.
 
-برای مجوز تجاری، دسترسی به کد منبع، قرارداد پشتیبانی، یا خدمات سفارشی‌سازی،
-با توسعه‌دهنده تماس بگیرید.
+۳. اجازه محدود برای بازرسی
+   شما می‌توانید مطالب را صرفاً برای ارزیابی، استخدام یا بررسی آموزشی
+   مشاهده و بازرسی کنید. این اجازه محدود، مالکیت را منتقل نمی‌کند و هیچ
+   استفاده، تکثیر یا توزیعی را فراتر از بازرسی شخصی مجاز نمی‌کند.
+
+۴. محدودیت‌ها
+   بدون اجازه کتبی قبلی از آریا آرامش، مجاز نیستید:
+   - مطالب را به طور کامل یا جزئی کپی، تکثیر یا به صورت عمومی نمایش دهید؛
+   - مطالب را تغییر دهید، اقتباس کنید، ترجمه کنید یا اثر مشتق بسازید؛
+   - مطالب یا هر حقی در آن را توزیع، منتشر، واگذار، بفروشید، اجاره دهید یا
+     منتقل کنید؛
+   - از مطالب برای هر هدف تجاری یا در هر محصول یا خدماتی استفاده کنید؛
+   - اعلان‌های حق نشر، انتساب یا اختصاصی بودن را حذف یا تغییر دهید؛ یا
+   - مالکیت یا نویسندگی مطالب را ادعا کنید یا آن را به نام خود ارائه دهید.
+
+۵. مجوزهای محصول و شرایط مشتریان
+   AcaSmart نرم‌افزار تجاری است. هر مجوز استفاده از برنامه AcaSmart، از
+   جمله مجوزهای مشتریان، به صورت جداگانه و از طریق توافق‌نامه مجوز کاربر
+   نهایی (EULA) یا قرارداد تجاری صریح ارائه خواهد شد. کد منبع تنها در صورت
+   توافق کتبی صریح در اختیار مشتریان قرار می‌گیرد.
+
+۶. اجزای شخص ثالث
+   این مجوز مدعی مالکیت کتابخانه‌ها، چارچوب‌ها یا سایر اجزای شخص ثالث نیست.
+   این اجزا مشمول مجوزها و اعلان‌های حق نشر خود هستند.
+
+۷. حقوق الزامی
+   هیچ‌چیز در این اعلان، حقوق یا استثناهای الزامی تحت قانون قابل اجرا را
+   حذف یا محدود نمی‌کند.
+
+۸. توزیع‌های پیشین
+   مطالبی که قبلاً تحت شرایط مجوز متفاوتی توزیع شده‌اند، مشمول همان شرایط
+   باقی می‌مانند. این اعلان حقوقی را که برای آن توزیع‌های پیشین اعطا شده
+   است به گذشته لغو نمی‌کند.
+
+۹. عدم ضمانت
+   مطالب صرفاً برای اطلاع‌رسانی و ارزیابی و «همان‌گونه که هست» ارائه
+   می‌شوند و تا حد مجاز قانون، هیچ ضمانتی نسبت به آن‌ها وجود ندارد.
+
+برای استعلام مجوز، تماس بگیرید:
+آریا آرامش
+aramesh_aria@yahoo.com
+github.com/Aramesh-Aria

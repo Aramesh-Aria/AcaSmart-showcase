@@ -2,7 +2,7 @@
 
 **Persian RTL · PySide6 · SQLite · In production at a music academy since 2023**
 
-[![License: FSL-1.0-Apache-2.0](https://img.shields.io/badge/License-FSL--1.0--Apache--2.0-blue.svg)](LICENSE)
+[![License: Proprietary — All Rights Reserved](https://img.shields.io/badge/License-Proprietary%20-%20All%20Rights%20Reserved-red.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.8%20%7C%203.11-blue)](DEPLOYMENT.md)
 [![UI](https://img.shields.io/badge/UI-PySide6%20(Qt)-green)](https://www.qt.io/)
 [![Tests](https://img.shields.io/badge/Tests-pytest%20%2B%20pytest--qt%20(600%2B)-orange)](TEST_STRATEGY.md)
@@ -36,7 +36,7 @@
 | [TECHNICAL_DECISIONS.md](TECHNICAL_DECISIONS.md) | Architects | 14 ADRs with trade-off tables |
 | [TEST_STRATEGY.md](TEST_STRATEGY.md) | QA/Leads | Test philosophy, GUI testing, CI matrix |
 | [DEPLOYMENT.md](DEPLOYMENT.md) | DevOps/Engineers | Build pipeline, release process, license operations |
-| [COMMERCIAL.md](COMMERCIAL.md) | Buyers/Partners | Licensing terms, pricing model, support |
+| [COMMERCIAL.md](COMMERCIAL.md) | Buyers/Partners | Product overview, evaluation, licensing inquiries |
 | [VIDEO_DEMO.md](VIDEO_DEMO.md) | Everyone | Demo video guide + screenshot index |
 
 ---
@@ -165,12 +165,14 @@ tests/
 
 ## 📄 License
 
-**Functional Source License 1.0 — Apache-2.0 Future Grant (2-year delay)**
+**Closed-Source Proprietary Software — All Rights Reserved**
 
-This repository is a **professional showcase**. Source is viewable for evaluation. Commercial use requires a separate license.
+Copyright (c) 2026 Aria Aramesh. All rights reserved.
+
+This repository is a **public professional showcase** made available for inspection, evaluation, recruitment, and educational review. Public visibility does **not** grant a license to copy, modify, redistribute, publish, sublicense, sell, or commercially exploit the showcase materials or the AcaSmart software. The AcaSmart product is distributed separately under a commercial license or EULA.
 
 → See [LICENSE](LICENSE) for full terms  
-→ See [COMMERCIAL.md](COMMERCIAL.md) for purchasing / licensing inquiries
+→ See [COMMERCIAL.md](COMMERCIAL.md) for product and licensing inquiries
 
 ---
 

@@ -40,11 +40,11 @@ jobs:
 
       - name: Check license header
         run: |
-          if ! grep -q "FSL-1.0-Apache-2.0" LICENSE; then
-            echo "❌ LICENSE must be FSL-1.0-Apache-2.0"
+          if ! grep -q "Proprietary License" LICENSE || ! grep -q "All rights reserved" LICENSE; then
+            echo "❌ LICENSE must be the proprietary All Rights Reserved notice"
             exit 1
           fi
-          echo "✅ License is FSL-1.0-Apache-2.0"
+          echo "✅ License is Proprietary — All Rights Reserved"
 
       - name: Validate README structure
         run: |

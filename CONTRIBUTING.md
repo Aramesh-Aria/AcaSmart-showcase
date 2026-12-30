@@ -11,7 +11,7 @@ This repository exists to demonstrate my work to potential employers and commerc
 ### Why?
 - The actual product source is in a private repository
 - This repo contains curated documentation and screenshots only
-- Commercial licensing terms (FSL-1.0-Apache-2.0) restrict production use
+- The repository is proprietary showcase material made available for inspection only; reuse, redistribution, modification, and commercial exploitation are not permitted without prior written permission
 
 ---
 
@@ -19,9 +19,8 @@ This repository exists to demonstrate my work to potential employers and commerc
 
 | Action | Welcome? |
 |--------|----------|
-| Read, learn, be inspired | ✅ Yes |
-| Reference in your own learning | ✅ Yes |
-| Contact me for commercial license | ✅ Yes |
+| Inspect the showcase for evaluation, recruitment, or educational review | ✅ Yes |
+| Contact me about a commercial license | ✅ Yes |
 | Contact me for job opportunities | ✅ Yes |
 | Report typos in docs | ✅ Yes (email me) |
 
@@ -31,11 +30,12 @@ This repository exists to demonstrate my work to potential employers and commerc
 
 | Action | Allowed? |
 |--------|----------|
-| Use in production/commercial product | ❌ No (requires commercial license) |
-| Fork for your own product | ❌ No |
+| Copy or reuse the materials in another product or service | ❌ No |
+| Use in production or for any commercial purpose without a written license | ❌ No |
+| Fork, modify, publish, or distribute the showcase or derivative versions | ❌ No |
 | Submit PRs to "improve" the showcase | ❌ No |
 | Request features in this repo | ❌ No |
-| Redistribute screenshots/assets | ❌ No (unless for portfolio reference with attribution) |
+| Redistribute screenshots, documentation, or other assets | ❌ No |
 
 ---
 
@@ -56,7 +56,7 @@ If you're evaluating this for a hiring decision:
 
 ## For Commercial Partners
 
-See [COMMERCIAL.md](COMMERCIAL.md) for licensing, pricing, and purchase process.
+See [COMMERCIAL.md](COMMERCIAL.md) for the product overview and commercial licensing inquiries.
 
 ---
 

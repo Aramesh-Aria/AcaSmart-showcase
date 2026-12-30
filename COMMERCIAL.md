@@ -1,6 +1,6 @@
 # AcaSmart — Product Overview
 
-> AcaSmart is a commercial desktop application for music academy management. This showcase repository demonstrates the product and its engineering approach; commercial use of the software requires a separate license agreement.
+> AcaSmart is closed-source, proprietary commercial software for music academy management. This public showcase repository demonstrates the product and its engineering approach for inspection and evaluation only; it does not grant rights to reuse, redistribute, or commercially exploit the materials or the software.
 
 ---
 
@@ -47,11 +47,13 @@ AcaSmart is intended for music academies and similar teaching organizations, par
 
 ## Evaluation and Licensing
 
-AcaSmart is commercial software. Academies can evaluate the application before purchasing through a time-limited evaluation period; continued production use requires a commercial license agreement.
+AcaSmart is **closed-source, proprietary software**. Academies can evaluate the application before purchasing through a time-limited evaluation period; continued production use requires a separate commercial license agreement.
 
-Commercial licensing terms are provided directly to prospective customers and depend on the academy's deployment needs. The showcase repository itself is licensed under **FSL-1.0-Apache-2.0** (2-year delay), as described in [LICENSE](LICENSE). That license permits evaluation and non-production use of the showcase material; it does not grant commercial use of the AcaSmart product. Commercial use of the product requires a separate commercial license agreement.
+The product is distributed to customers as an installed application under an explicit EULA or commercial license agreement. Customers receive a limited, non-exclusive right to use the software; they do not receive source code and do not acquire ownership or intellectual property rights in the software. Redistribution, resale, sublicensing, modification, publication, or creation of derivative works requires prior written permission from the copyright holder.
 
-For licensing questions, product demonstrations or commercial inquiries, please get in touch.
+This public showcase repository is provided solely for inspection, evaluation, recruitment, and educational review. Public access does **not** grant permission to copy, modify, redistribute, publish, sell, sublicense, or commercially exploit the showcase documentation, screenshots, architecture descriptions, or any other materials. Viewing the showcase does not transfer ownership or intellectual property rights.
+
+Commercial licensing terms are provided directly to prospective customers and depend on the academy's deployment needs. For licensing questions, product demonstrations, or commercial inquiries, please get in touch.
 
 ---
 
@@ -82,6 +84,8 @@ Yes, except for SMS delivery, which uses an external SMS provider. Scheduling, a
 
 ## Legal
 
-This showcase repository is licensed under **FSL-1.0-Apache-2.0** with a future **Apache-2.0** grant after the period described in [LICENSE](LICENSE). The license applies to the showcase material; commercial use of the AcaSmart product requires a separate commercial license agreement.
+AcaSmart and the contents of this showcase repository are proprietary materials of **Aria Aramesh**. Copyright (c) 2026 Aria Aramesh. All rights reserved.
 
-The showcase source code and documentation are provided for evaluation only and do not grant rights to use, modify or distribute the AcaSmart product commercially without a separate agreement.
+This showcase is publicly accessible for inspection and evaluation only. No license is granted merely by public accessibility, and no permission is granted to copy, modify, redistribute, publish, sublicense, sell, or commercially exploit the showcase materials or the AcaSmart software without prior written permission. Third-party components remain subject to their own licenses, and mandatory rights under applicable law remain unaffected.
+
+See [LICENSE](LICENSE) for the full proprietary notice. Any customer-facing license for the AcaSmart application is provided separately through a commercial agreement or EULA.
